@@ -1,0 +1,16 @@
+Willow Tree Landscaping
+Invoice
+
+Issue Date: 11 Dec 2026
+Due Date: 10 Jan 2027
+Bill To: City Council Parks Department
+
+Description              Qty   Unit Price   Amount
+Hedge trimming           8 hrs @ £35.00     £280.00
+Green waste removal      1     90.00        90.00
+
+Subtotal: £370.00
+VAT: £74.00
+Total Due: £444.00
+
+No invoice number appears anywhere on this document.

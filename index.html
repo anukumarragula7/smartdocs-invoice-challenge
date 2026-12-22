@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Checker — The Invoice That Almost Got Paid</title>
+<meta name="description" content="A privacy-first invoice extraction and trust-check tool for a council accounts team. Invoices are read in your browser and never uploaded.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">City Council · Accounts Payable</p>
+    <h1>Invoice Checker</h1>
+    <p class="lede">Upload a supplier invoice, check the extracted fields against the original,
+    and see clearly whether it is safe to approve, needs a human look, or must not be paid yet —
+    including a duplicate-payment guard.</p>
+    <p class="privacy-note"><strong>Private by design:</strong> the invoice is read in this browser tab
+    (PDF text layer, or OCR for scans). Nothing is uploaded to a server.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="step1-heading">
+    <h2 id="step1-heading">1. Add an invoice</h2>
+
+    <div id="dropzone" class="dropzone" tabindex="0" role="button"
+         aria-label="Upload an invoice PDF, image, or text file. Activate to choose a file, or drop a file here.">
+      <p><strong>Drop an invoice here</strong> or activate to choose a file</p>
+      <p class="hint">PDF, PNG, JPG, or .txt. Scanned PDFs and images are read with OCR in your browser;
+      the first OCR run downloads the OCR engine and may take a few seconds.</p>
+    </div>
+    <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg,.txt,application/pdf,image/png,image/jpeg,text/plain" hidden>
+
+    <div class="sample-row">
+      <label for="sample-select"><strong>Or try a built-in sample</strong> (no files needed):</label>
+      <select id="sample-select"></select>
+      <button type="button" id="load-sample">Load sample</button>
+    </div>
+    <p class="hint" id="sample-hint"></p>
+
+    <details class="paste-box">
+      <summary>Paste invoice text instead</summary>
+      <label for="paste-text">Invoice text</label>
+      <textarea id="paste-text" rows="8" placeholder="Paste the text of an invoice here, then choose “Read pasted text”."></textarea>
+      <button type="button" id="read-paste">Read pasted text</button>
+    </details>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="result-card" aria-labelledby="step2-heading" hidden>
+    <h2 id="step2-heading">2. Check the extracted fields</h2>
+
+    <div id="verdict" class="verdict" role="status" aria-live="polite"></div>
+    <ul id="reasons" class="reasons"></ul>
+
+    <div class="columns">
+      <form id="fields-form" novalidate>
+        <div class="field-grid">
+          <div class="field field-wide">
+            <label for="f-vendor">Vendor</label>
+            <input id="f-vendor" name="vendor" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-invoice-number">Invoice number</label>
+            <input id="f-invoice-number" name="invoiceNumber" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-currency">Currency (code)</label>
+            <input id="f-currency" name="currency" type="text" maxlength="3" autocomplete="off" placeholder="GBP">
+          </div>
+          <div class="field">
+            <label for="f-issue-date">Issue date</label>
+            <input id="f-issue-date" name="issueDate" type="date">
+          </div>
+          <div class="field">
+            <label for="f-due-date">Due date</label>
+            <input id="f-due-date" name="dueDate" type="date">
+          </div>
+          <div class="field">
+            <label for="f-subtotal">Subtotal</label>
+            <input id="f-subtotal" name="subtotal" type="number" step="0.01" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="f-tax">Tax (VAT / GST)</label>
+            <input id="f-tax" name="tax" type="number" step="0.01" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="f-total">Total due</label>
+            <input id="f-total" name="total" type="number" step="0.01" inputmode="decimal">
+          </div>
+        </div>
+        <p class="hint">Correct anything the tool misread. Checks re-run as you type.</p>
+
+        <h3>Line items</h3>
+        <div class="table-scroll">
+          <table id="line-items">
+            <caption class="visually-hidden">Extracted line items. All cells are editable.</caption>
+            <thead>
+              <tr><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Unit price</th><th scope="col">Amount</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" id="add-line">Add a line item</button>
+      </form>
+
+      <div class="raw-pane">
+        <div class="raw-head">
+          <h3>Original text read from the invoice</h3>
+          <button type="button" id="toggle-raw" aria-expanded="true" aria-controls="raw-text">Hide</button>
+        </div>
+        <p class="hint">Compare every field against this. If the tool and the invoice disagree, the invoice wins.</p>
+        <pre id="raw-text" tabindex="0"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="decision-card" aria-labelledby="step3-heading" hidden>
+    <h2 id="step3-heading">3. Decide and export</h2>
+
+    <label class="review-check" id="review-check-wrap" hidden>
+      <input type="checkbox" id="reviewed">
+      I have checked the warnings above against the original invoice and I am happy to approve it.
+    </label>
+
+    <div class="button-row">
+      <button type="button" id="approve" class="primary">Approve and record</button>
+      <button type="button" id="record-only">Record without approving</button>
+    </div>
+    <p class="hint">Recording stores the vendor + invoice number + total + date fingerprint in this
+    browser only, so the same invoice is flagged if it is submitted again. In production this registry
+    would be the council’s payment history — see the README.</p>
+
+    <div class="button-row">
+      <button type="button" id="export-json">Export JSON</button>
+      <button type="button" id="export-csv">Export CSV</button>
+      <button type="button" id="copy-summary">Copy summary</button>
+    </div>
+    <p id="export-status" class="status" role="status" aria-live="polite"></p>
+
+    <h3>Decision log (this session)</h3>
+    <ul id="decision-log" class="log"><li class="hint">No decisions yet.</li></ul>
+
+    <h3>Recorded invoices (duplicate registry)</h3>
+    <ul id="registry-list" class="log"></ul>
+    <button type="button" id="clear-registry">Clear registry (demo reset)</button>
+  </section>
+
+  <footer class="site-footer">
+    <p>Built for the SmartDocs Associate Developer — Early Careers challenge,
+    “The Invoice That Almost Got Paid”, by Anukumar Ragula, with AI assistance (see README and AI transcript in the repo).
+    This demo does not make payments and is not connected to any council system.</p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

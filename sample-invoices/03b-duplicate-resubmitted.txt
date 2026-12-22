@@ -1,0 +1,17 @@
+Northgate Catering Co
+Invoice  (copy)
+
+Invoice No: NG-2210
+Issue Date: 10 Dec 2026
+Due Date: 9 Jan 2027
+Bill To: City Council
+
+Description              Qty   Unit Price   Amount
+Council meeting catering 1     420.00       420.00
+Tea and coffee service   1     60.00        60.00
+
+Subtotal: £480.00
+VAT: £96.00
+Total Due: £576.00
+
+Resent by supplier after a payment query.

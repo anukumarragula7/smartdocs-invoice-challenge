@@ -1,0 +1,15 @@
+Greenfield Office Supplies Ltd
+Credit Note
+
+Credit Note No: CN-2026-087
+Invoice No: CN-2026-087
+Issue Date: 16 Dec 2026
+Due Date: 16 Dec 2026
+Related to original invoice INV-2026-1042 (returned chairs)
+
+Description              Qty   Unit Price   Amount
+Office chairs returned   2     125.00       -250.00
+
+Subtotal: -£250.00
+VAT: -£50.00
+Total Due: -£300.00

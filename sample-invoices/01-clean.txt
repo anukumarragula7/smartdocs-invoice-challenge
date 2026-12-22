@@ -1,0 +1,18 @@
+Greenfield Office Supplies Ltd
+Tax Invoice
+
+Invoice No: INV-2026-1042
+Issue Date: 15 Dec 2026
+Due Date: 14 Jan 2027
+Bill To: City Council Accounts Payable
+
+Description              Qty   Unit Price   Amount
+Office chairs            4     125.00       500.00
+A4 paper (box)           10    24.50        245.00
+Printer toner            2     67.50        135.00
+
+Subtotal: £880.00
+VAT (20%): £176.00
+Total Due: £1,056.00
+
+Payment by bank transfer. Thank you.

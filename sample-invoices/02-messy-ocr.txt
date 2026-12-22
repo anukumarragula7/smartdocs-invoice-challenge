@@ -1,0 +1,17 @@
+BRIGHTSPARK  ELECTRICAL  SERV1CES
+INVOICE
+
+Invoice No : BS-8841
+Issue Date: 18 Dec 2026
+Due Date: 17 Jan 2027
+
+Descript1on                 Qty    Unit Price    Amount
+Emergency light1ng repair   1      340.00        340.00
+LED panels                  6 x    45.00         270.00
+Call-out fee                1      85.00         85.00
+
+Subtotal: $695.00
+Tax: $55.60
+Total Due: $750.60
+
+Please pay within 30 days.

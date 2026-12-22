@@ -1,0 +1,14 @@
+Summit IT Support
+Invoice
+
+Invoice No: SIT-552
+Issue Date: 03/04/2026
+Due Date: 02/05/2026
+
+Description              Qty   Unit Price   Amount
+Helpdesk support         10 hrs @ $60.00    $600.00
+Antivirus licences       25    12.00        300.00
+
+Subtotal: $900.00
+Tax: $72.00
+Total Due: $972.00

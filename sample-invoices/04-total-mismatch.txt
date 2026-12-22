@@ -1,0 +1,16 @@
+Harbour Print Studio
+Invoice
+
+Invoice No: HPS-309
+Issue Date: 12 Dec 2026
+Due Date: 11 Jan 2027
+
+Description              Qty   Unit Price   Amount
+Community leaflets       2000  0.35         700.00
+Poster printing          50    4.00         200.00
+
+Subtotal: £900.00
+VAT (20%): £180.00
+Total Due: £1,180.00
+
+Note: total on the invoice does not equal subtotal plus VAT.
