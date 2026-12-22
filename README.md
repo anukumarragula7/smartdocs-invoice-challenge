@@ -162,8 +162,10 @@ invoice number, credit note, ambiguous date/currency, rounding tolerance, date l
 thresholds, money/date parsing). Testing found and fixed real bugs — e.g. the prose “No invoice
 number appears…” was initially captured as invoice number “appears” — each now has a regression test.
 The sample invoices are also built into the app so a reviewer can reproduce every verdict by hand.
-The PDF/OCR browser paths are implemented against the PDF.js/Tesseract.js CDNs and syntax-checked,
-but were not end-to-end verified in a real browser during development; that is stated plainly in
+After deploying, I tested the live site in a real browser: the clean sample, the duplicate
+scenario (3a recorded, 3b blocked red), and an uploaded invoice image whose vendor and total OCR
+extracted correctly. The PDF text-layer path is implemented against the PDF.js CDN and
+syntax-checked but not yet end-to-end verified in a browser; that is stated plainly in
 `VERIFICATION.md` rather than claimed.
 
 ## How I used AI tools

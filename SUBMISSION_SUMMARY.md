@@ -31,15 +31,16 @@ confirmation, and red disables approval. Corrected data exports as JSON/CSV.
 Evidence: 8 sample invoices across 7 scenarios (clean, messy OCR, duplicate pair, total mismatch,
 missing invoice number, credit note, ambiguous date/currency), 17 automated tests passing against
 the shipped parser, and an honest verification log including bugs testing caught and fixed (e.g.
-prose initially captured as an invoice number) and what was not verified (PDF/OCR end-to-end in a
-real browser). Questions for the council and the assumptions made instead are documented in the repo.
+prose initially captured as an invoice number), live-browser checks after deployment (clean
+sample, duplicate blocked red, uploaded image OCR extracting vendor and total correctly), and what
+was not verified (PDF text-layer path end-to-end in a real browser). Questions for the council and the assumptions made instead are documented in the repo.
 
 AI use: as the brief welcomes, I used my AI assistant (Anu, powered by Muse) openly — I shared the
 brief, it proposed the design and wrote the code/tests/docs, and I reviewed, deployed, recorded the
 demo and submitted. The full transcript summary is attached as `AI_TRANSCRIPT.md` in the repo.
 
 ## Pre-submit checklist (Anukumar)
-- [ ] Run locally, try all samples, test one real PDF/image upload
+- [x] Try samples on the live site and test one real image upload (OCR vendor/total correct)
 - [x] Push to GitHub (public), deploy on Vercel, paste links into README + above
 - [ ] Record 3–5 minute demo (`DEMO_SCRIPT.md`), paste link into README
 - [ ] Attach AI transcript / chat share link as the brief requests

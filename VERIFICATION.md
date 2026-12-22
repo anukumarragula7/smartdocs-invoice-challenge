@@ -15,17 +15,22 @@ Only checks that were actually run are claimed.
 3. **Syntax checks:** `node --check parser.js` and `node --check app.js` — both clean.
 4. **Local serving:** the folder was served with `python3 -m http.server` and `index.html`
    fetched with `curl` — HTTP 200 (see “Not yet verified” for the limits of this).
+5b. **Live browser test after deployment (22 Dec 2026):** on the deployed site I loaded the
+   clean sample, approved/recorded sample 3a then loaded 3b and saw the red duplicate warning,
+   and uploaded the generated `01-clean.png` image — OCR extracted the vendor
+   "Greenfield Office Supplies Ltd" and total 1056 correctly, matching the source invoice.
 5. **Generated upload samples:** `python3 tools/generate_samples.py` (Pillow) produced PNG and
    image-based PDF versions of samples 01 and 04 in `sample-invoices/generated/`; the PNG was
    visually inspected and is legible and correctly laid out.
 
 ### Not yet verified (stated plainly)
 
-- The **PDF.js text-layer path and Tesseract.js OCR path were not run end-to-end in a real
-  browser** during development. The code follows those libraries’ documented APIs, handles load
-  failure with a clear message and a paste-text fallback, and is syntax-checked — but the first
-  real browser run is still a genuine test, and OCR accuracy on the generated PNG/PDF is
-  unmeasured. This is the first thing to check after deploying.
+- The **Tesseract.js OCR path has now been run end-to-end in a real browser** on the deployed
+  site (generated PNG, vendor and total extracted correctly — see above). The **PDF.js
+  text-layer path and scanned-PDF OCR path have not yet been run end-to-end in a real browser**;
+  they follow those libraries' documented APIs, handle load failure with a clear message and a
+  paste-text fallback, and are syntax-checked. OCR accuracy on poor-quality real scans is
+  still unmeasured.
 - No real council invoices were available; all samples are synthetic and written by me, so they
   inevitably resemble layouts the parser handles. Real supplier variety will be wider.
 
