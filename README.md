@@ -1,6 +1,6 @@
 # The Invoice That Almost Got Paid: Anukumar Ragula
 
-**Live demo:** _TODO (Anukumar): paste the deployed URL here after deploying — see “Deploying” below._
+**Live demo:** https://smartdocs-invoice-challenge-indol.vercel.app
 **Demo video:** _TODO (Anukumar): paste the 3–5 minute recording link here (script in `DEMO_SCRIPT.md`)._
 
 A small, privacy-first web tool that reads a supplier invoice, extracts the fields a clerk

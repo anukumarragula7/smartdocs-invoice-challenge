@@ -4,10 +4,10 @@ For the portal’s two required parts: **Repo link** and **Summary**.
 Replace the TODO placeholders before submitting. Due Thu 24 Dec 2026, 10:49 PM IST.
 
 ## Repo link
-TODO (Anukumar): paste the public GitHub repo URL here.
+https://github.com/anukumarragula7/smartdocs-invoice-challenge
 
 ## Live link / demo
-- Live demo: TODO (Anukumar): paste the Vercel/GitHub Pages URL here.
+- Live demo: https://smartdocs-invoice-challenge-indol.vercel.app
 - Demo video (3–5 min): TODO (Anukumar): paste the recording link here.
 
 ## Summary (paste into the portal, edit into your own words)
@@ -40,7 +40,7 @@ demo and submitted. The full transcript summary is attached as `AI_TRANSCRIPT.md
 
 ## Pre-submit checklist (Anukumar)
 - [ ] Run locally, try all samples, test one real PDF/image upload
-- [ ] Push to GitHub (public), deploy on Vercel or GitHub Pages, paste links into README + above
+- [x] Push to GitHub (public), deploy on Vercel, paste links into README + above
 - [ ] Record 3–5 minute demo (`DEMO_SCRIPT.md`), paste link into README
 - [ ] Attach AI transcript / chat share link as the brief requests
 - [ ] Submit before Thu 24 Dec 2026, 10:49 PM IST; then complete the ~10-minute AI challenge review
